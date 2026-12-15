@@ -9,16 +9,15 @@
         --line: #62b7c8;
         --display: Rockwell, Georgia, serif;
     }
-    header { background: #0b1b1b; }
+    header { padding: clamp(1rem, 3vw, 2rem); background: #0b1b1b; color: var(--cream); }
+    header :focus-visible { outline-color: var(--gold); }
     .identity {
         isolation: isolate;
-        grid-template-columns: var(--portrait-width) minmax(0, 1fr);
     }
-    .identity::before, .portrait { grid-area: 1 / 1 / 4 / 2; }
-    .identity::before { background: #6cdaef; transform: none; }
+    .identity::before { content: ""; background: #6cdaef; }
     .portrait { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.1); }
-    .identity-text, .bio, .links { grid-column: 2; }
     header h1 {
+        color: var(--gold);
         font: 700 clamp(2.4rem, 6vw, 4.1rem)/1 var(--display);
         letter-spacing: -.045em;
         text-transform: lowercase;
@@ -28,13 +27,12 @@
     h2 { font: 700 1rem/1.3 var(--display); text-transform: uppercase; letter-spacing: .055em; }
 }
 @media screen and (max-width: 36rem) {
-    .identity { grid-template-columns: 4.75rem minmax(0, 1fr); }
-    .portrait, .identity::before { grid-row: 1; }
+    .identity { --portrait-width: 4.75rem; }
+    .identity::before { content: ""; background: #6cdaef; }
     .portrait {
         aspect-ratio: 540 / 724;
         object-fit: cover;
         object-view-box: inset(10% 16% 22%);
     }
-    .bio, .links { grid-column: 1 / -1; }
     .bio { margin: .8rem 0 .45rem; }
 }

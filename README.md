@@ -16,6 +16,20 @@
 
 To preview a theme on any day, append its name to the URL, as in [the Coltrane preview](https://pauloclins.com/?theme=coltrane). With JavaScript disabled, the site uses Henderson.
 
+Shared dimensions and the default left portrait grid live in `css/base.css`. Theme files own colors, type, photo effects and alternate header arrangements. Keep mobile defaults in the shared 36rem media query.
+
+### Visual checks
+
+Run from the repository root with Chrome, Python 3, Pillow and websocket-client installed. Set `CHROME` if Chrome is outside the default macOS location or the Linux PATH. Use the same machine, fonts and browser version for both runs.
+
+```sh
+python3 _tests/layout.py /tmp/site-before
+# Make the CSS changes, then compare with the original screenshots.
+python3 _tests/layout.py /tmp/site-after /tmp/site-before
+```
+
+The check captures every theme at 390, 768 and 1440 CSS pixels with all abstracts closed and open. It reports horizontal overflow and any changed pixels.
+
 ## Publishing
 
 GitHub Pages publishes changes pushed to `main`. No local build is required. After deployment, check the [live site](https://pauloclins.com/) and any updated links.

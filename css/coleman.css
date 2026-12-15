@@ -13,7 +13,6 @@
         text-transform: uppercase;
         letter-spacing: .09em;
     }
-    header { background: transparent; padding: 0; color: var(--ink); }
     header h1 {
         color: var(--red);
         font: 800 clamp(2.15rem, 5.7vw, 4rem)/1.04 var(--display);
@@ -22,15 +21,12 @@
         border-bottom: .4rem double var(--red);
         padding-bottom: .12em;
     }
-    header a { color: var(--blue); }
-    header :focus-visible { outline-color: var(--blue); }
     .identity {
+        grid-template-columns: minmax(0, 1fr) var(--portrait-width);
         isolation: isolate;
     }
-    .identity::before {
-        background: #f3a390;
-        transform: none;
-    }
+    .portrait, .identity::before { grid-column: 2; }
+    .identity::before { content: ""; background: #f3a390; }
     .portrait { mix-blend-mode: multiply; filter: grayscale(1) contrast(.97); }
     .position { font-weight: 700; line-height: 1.35; }
     .bio { margin-block: .65rem; }

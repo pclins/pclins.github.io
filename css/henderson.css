@@ -7,14 +7,7 @@
         font: 900 1.05rem/1.25 var(--display);
         letter-spacing: -.025em;
     }
-    header { background: transparent; color: var(--ink); padding: 0; }
-    .identity {
-        grid-template-columns: var(--portrait-width) minmax(0, 1fr);
-        align-items: start;
-    }
-    .identity::before { content: none; }
-    .portrait { grid-area: 1 / 1 / 4 / 2; mix-blend-mode: multiply; }
-    .identity-text, .bio, .links { grid-column: 2; }
+    .portrait { mix-blend-mode: multiply; }
     header h1 {
         color: #a51e58;
         text-transform: uppercase;
@@ -26,11 +19,7 @@
         color: var(--red); margin-top: .5rem;
         line-height: 1.2; font-weight: 700;
     }
-    header a { color: var(--blue); }
-    header :focus-visible { outline-color: var(--blue); }
 }
 @media screen and (max-width: 36rem) {
-    .portrait { grid-row: 1; }
-    .bio, .links { grid-column: 1 / -1; }
     .bio { margin: .8rem 0 .4rem; }
 }
