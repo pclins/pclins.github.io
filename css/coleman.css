@@ -1,0 +1,38 @@
+@media screen {
+    :root {
+        --display: "Franklin Gothic Heavy", "Helvetica Neue", Arial, sans-serif;
+        --cream: #fcf6e9;
+        --ink: #31251f;
+        --muted: #63564b;
+        --blue: #812c22;
+        --red: #a33224;
+        --line: #c06a51;
+    }
+    h2 {
+        font: 700 .95rem/1.35 var(--display);
+        text-transform: uppercase;
+        letter-spacing: .09em;
+    }
+    header { background: transparent; padding: 0; color: var(--ink); }
+    header h1 {
+        color: var(--red);
+        font: 800 clamp(2.15rem, 5.7vw, 4rem)/1.04 var(--display);
+        letter-spacing: .045em;
+        text-transform: uppercase;
+        border-bottom: .4rem double var(--red);
+        padding-bottom: .12em;
+    }
+    header a { color: var(--blue); }
+    header :focus-visible { outline-color: var(--blue); }
+    .identity {
+        isolation: isolate;
+        grid-template-columns: minmax(0, 1fr) clamp(5rem, 21vw, 12rem);
+    }
+    .identity::before {
+        background: #f3a390;
+        transform: none;
+    }
+    .portrait { mix-blend-mode: multiply; filter: grayscale(1) contrast(.97); }
+    .position { font-weight: 700; line-height: 1.35; }
+    .bio { margin-block: .65rem; }
+}

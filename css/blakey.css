@@ -1,0 +1,48 @@
+@media screen {
+    :root {
+        --cream: #fcf5e8;
+        --ink: #33251f;
+        --muted: #65554c;
+        --blue: #794125;
+        --red: #9e3523;
+        --line: #be9053;
+        --display: "DIN Condensed", Impact, "Arial Narrow", sans-serif;
+    }
+    header { padding: 0; background: #38251c; }
+    .identity {
+        isolation: isolate;
+        grid-template-columns: minmax(7rem, 41%) minmax(0, 1fr);
+        gap: 0;
+    }
+    .portrait, .identity::before { grid-area: 1 / 1 / 4 / 2; }
+    .identity::before {
+        align-self: stretch; aspect-ratio: auto;
+        background: #ebc76a; transform: none;
+    }
+    .portrait {
+        height: 100%; min-height: 0; object-fit: cover; object-position: 50% 30%;
+        mix-blend-mode: multiply; filter: grayscale(1) contrast(1.12);
+    }
+    .identity-text, .bio, .links {
+        grid-column: 2; padding-inline: clamp(.85rem, 3vw, 2rem);
+    }
+    .identity-text { padding-top: 1.25rem; text-align: right; }
+    header h1 {
+        margin-left: auto; width: min-content; color: var(--cream);
+        font: 700 clamp(2.5rem, 6vw, 4rem)/.95 var(--display);
+        text-transform: uppercase; letter-spacing: .035em;
+    }
+    .position {
+        color: #ff936e;
+        font: 700 1.15rem/1.1 var(--display); text-transform: uppercase;
+    }
+    header a { color: #ffdc97; }
+    .links { padding-bottom: 1.25rem; }
+    h2 { font: 700 1.3rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .04em; }
+}
+@media screen and (max-width: 36rem) {
+    .portrait, .identity::before { grid-row: 1; }
+    .identity-text { padding-bottom: .75rem; }
+    .bio, .links { grid-column: 1 / -1; }
+    .bio { margin-block: .8rem .45rem; }
+}

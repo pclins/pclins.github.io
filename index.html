@@ -22,475 +22,245 @@
     <link rel="icon" href="files/favicon2_zero.ico"/>
     <link rel="canonical" href="https://pauloclins.com/"/>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
-
-    <style>
-        :root {
-            --navy:   #002F6C;
-            --purple: #543D7D;
-            --red:    #C8001E;
-            --text:   #333333;
-            --muted:  #666666;
-            --border: #e5e5e5;
-            --bg:     #ffffff;
-            --sidebar-w: 270px;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html {
-            font-size: 14px;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        body {
-            background: var(--bg);
-            color: var(--text);
-            font-family: 'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            font-weight: 400;
-            line-height: 1.6;
-            padding: 50px;
-        }
-
-        a { color: var(--purple); text-decoration: none; }
-        a:hover, a:focus { color: var(--navy); text-decoration: underline; }
-
-        .wrapper { width: 1060px; margin: 0 auto; }
-        .wrapper::after { content: ""; display: table; clear: both; }
-
-        /* ── Fixed Sidebar ── */
-        header {
-            width: var(--sidebar-w);
-            float: left;
-            position: fixed;
-            -webkit-font-smoothing: subpixel-antialiased;
-        }
-
-        header h1 {
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--navy);
-            margin: 0 0 5px;
-            line-height: 1.15;
-        }
-
-        header .position {
-            font-size: 13px;
-            color: var(--muted);
-            margin: 0 0 12px;
-            line-height: 1.5;
-        }
-
-        header hr {
-            border: 0;
-            background: var(--border);
-            height: 1px;
-            margin: 12px 0;
-        }
-
-        .nav-links { list-style: none; margin: 0 0 14px; padding: 0; }
-        .nav-links li { margin-bottom: 1px; }
-        .nav-links a {
-            font-size: 13px;
-            color: var(--muted);
-            display: block;
-            padding: 2px 0;
-        }
-        .nav-links a:hover { color: var(--navy); text-decoration: none; }
-
-        .cv-link {
-            font-size: 13px;
-            font-weight: 700;
-            color: var(--red);
-            display: inline-block;
-            margin-bottom: 10px;
-        }
-        .cv-link:hover { color: #900015; text-decoration: none; }
-
-        .profile-links { font-size: 12.5px; margin-bottom: 16px; }
-        .profile-links a { color: var(--muted); margin-right: 10px; display: inline-block; }
-        .profile-links a:hover { color: var(--navy); }
-
-        header img {
-            width: 100%;
-            max-width: var(--sidebar-w);
-            height: auto;
-            margin-top: 10px;
-            display: block;
-            border: 1px solid var(--border);
-        }
-
-        /* ── Footer (fixed bottom-left) ── */
-        footer {
-            width: var(--sidebar-w);
-            float: left;
-            position: fixed;
-            bottom: 50px;
-            font-size: 12px;
-            color: #bbb;
-        }
-
-        /* ── Main content column ── */
-        section {
-            width: 700px;
-            float: right;
-            padding-bottom: 60px;
-        }
-
-        h2 {
-            font-size: 19px;
-            font-weight: 700;
-            color: var(--navy);
-            margin: 0 0 14px;
-            padding-bottom: 5px;
-            border-bottom: 2px solid var(--navy);
-        }
-
-        hr.divider {
-            border: 0;
-            background: transparent;
-            height: 1px;
-            margin: 28px 0;
-        }
-
-        /* ── Bio ── */
-        .bio p { margin-bottom: 10px; font-size: 14px; }
-        .bio p:last-child { margin-bottom: 0; }
-
-        /* ── Contact ── */
-        .contact-detail { font-size: 14px; line-height: 1.9; }
-        .contact-detail strong { color: var(--text); }
-
-        /* ── Papers ── */
-        article.paper { margin-bottom: 16px; }
-
-        .paper-title {
-            font-weight: 600;
-            font-size: 14px;
-            color: var(--navy);
-        }
-        .paper-title:hover { color: var(--purple); }
-
-        .paper-title-coming-soon {
-            font-weight: 600;
-            font-size: 14px;
-            color: var(--navy);
-        }
-
-        .coming-soon {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--red);
-        }
-
-        .coauthors { font-size: 13.5px; color: var(--muted); }
-        .paper-date { font-size: 13px; color: var(--muted); }
-
-        .journal { font-weight: 700; color: var(--red); }
-
-        .abstract-toggle {
-            background: none;
-            border: none;
-            padding: 0;
-            font-family: inherit;
-            font-size: 13px;
-            color: var(--purple);
-            cursor: pointer;
-        }
-        .abstract-toggle:hover { color: var(--navy); text-decoration: underline; }
-
-        .abstract {
-            display: none;
-            margin: 8px 0 0;
-            padding: 10px 14px;
-            background: #f8f8f8;
-            border-left: 3px solid var(--navy);
-            font-size: 13px;
-            color: var(--muted);
-            line-height: 1.7;
-            text-align: justify;
-        }
-        .abstract.is-visible { display: block; }
-
-        .paper-meta {
-            font-size: 13.5px;
-            color: var(--muted);
-            margin: 2px 0 3px;
-        }
-
-        .wip-title {
-            font-weight: 600;
-            font-size: 14px;
-            color: var(--text);
-        }
-
-        /* ── Teaching ── */
-        .course { margin-bottom: 12px; }
-        .course-name { font-weight: 600; font-size: 14px; color: var(--text); }
-        .course-desc { font-size: 13.5px; color: var(--muted); }
-
-        /* ── Responsive ── */
-        @media print, screen and (max-width: 1160px) {
-            div.wrapper { width: auto; margin: 0; }
-            header, section, footer { float: none; position: static; width: auto; }
-            header { padding-right: 320px; }
-            section {
-                border: 1px solid var(--border);
-                border-width: 1px 0;
-                padding: 20px 0;
-                margin: 0 0 20px;
-            }
-            header img { max-width: 200px; }
-        }
-
-        @media print, screen and (max-width: 720px) {
-            body { word-wrap: break-word; padding: 24px; }
-            header { padding: 0; }
-        }
-
-        @media print, screen and (max-width: 480px) {
-            body { padding: 15px; }
-        }
-
-        @media print {
-            body { padding: 0.4in; font-size: 12pt; color: #444; }
-            .abstract { display: block !important; }
-            .abstract-toggle { display: none; }
-        }
-    </style>
+    <link rel="stylesheet" href="css/base.css">
+    <script src="js/theme.js"></script>
+    <noscript><link rel="stylesheet" href="css/henderson.css"></noscript>
 </head>
 <body>
 <div class="wrapper">
-
-    <!-- ══ FIXED SIDEBAR ══ -->
     <header>
-        <h1>Paulo Lins</h1>
-        <p class="position">Assistant Professor of Economics<br>Clemson University</p>
-
-        <img src="files/profile2.jpg" alt="Portrait photograph of Paulo Lins" style="margin:14px 0;"/>
-
-        <hr>
-
-        <ul class="nav-links">
-            <li><a href="#bio">Bio</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#workingpapers">Working Papers</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#workinprogress">Work in Progress</a></li>
-            <li><a href="#teaching">Teaching</a></li>
-        </ul>
-
-        <a href="/files/cv_paulo.pdf"
-           class="cv-link" target="_blank" rel="noopener noreferrer">
-            Curriculum Vitae
-        </a>
-
-        <div class="profile-links">
-            <a href="https://scholar.google.com/citations?hl=en&user=HLhQE9gAAAAJ"
-               target="_blank" rel="noopener noreferrer">Google Scholar</a>
-            <a href="https://orcid.org/0000-0002-2559-4971"
-               target="_blank" rel="noopener noreferrer">ORCID</a>
-            <a href="https://ssrn.com/author=4004749"
-               target="_blank" rel="noopener noreferrer">SSRN</a>
+        <div class="identity">
+            <img class="portrait" src="files/profile-540.webp" width="540" height="724" alt="Paulo Lins">
+            <div class="identity-text">
+                <h1>Paulo Lins</h1>
+                <p class="position">Assistant Professor of Economics<br>Clemson University</p>
+            </div>
+            <p id="bio" class="bio">I study labor supply, consumption, and business cycles. My work combines quantitative models with micro and administrative data.</p>
+            <div class="links">
+                <p id="contact" class="contact">
+                    <a href="mailto:pclins@clemson.edu">pclins@clemson.edu</a>
+                    <a href="files/cv_paulo.pdf">CV (PDF)</a>
+                </p>
+                <div class="profiles">
+                    <a href="https://scholar.google.com/citations?hl=en&amp;user=HLhQE9gAAAAJ">Google Scholar</a>
+                    <a href="https://orcid.org/0000-0002-2559-4971">ORCID</a>
+                    <a href="https://ssrn.com/author=4004749">SSRN</a>
+                </div>
+            </div>
         </div>
-
     </header>
-
-    <!-- ══ MAIN COLUMN ══ -->
-    <section>
-
-        <!-- Bio -->
-        <div id="bio" class="bio">
-            <p>Welcome to my website! I am an Assistant Professor in the Economics Department at Clemson University. I received my Ph.D. in Economics from the University of Rochester in 2024.</p>
-            <p>My research interests are in macroeconomics and labor economics. My work combines structural estimation with micro and administrative data to study life-cycle labor supply, consumption behavior, and business cycle dynamics.</p>
-        </div>
-
-
-        <hr class="divider">
-
-        <!-- Contact -->
-        <div id="contact">
-            <h2>Contact</h2>
-            <p class="contact-detail">
-                <strong>Email</strong>: <a href="mailto:pclins@clemson.edu">pclins@clemson.edu</a><br>
-                <strong>Office</strong>: Department of Economics, Clemson University, Clemson, SC 29634
-            </p>
-        </div>
-
-
-        <hr class="divider">
-
+    <main>
         <!-- Working Papers -->
-        <div id="workingpapers">
+        <section id="workingpapers">
             <h2>Working Papers</h2>
 
             <article class="paper">
-                <p style="margin:0 0 2px">
-                    <a href="/files/permanent_income.pdf"
+                <h3>
+                    <a href="files/Stepping_Stones.pdf"
                        class="paper-title" target="_blank" rel="noopener noreferrer">
-                        Consumption's Response to Permanent Income: The Role of Consumption Commitments
+                        Earnings Cuts Upon Transitions and the Role of Stepping-Stone Employers <span class="pdf-label">PDF</span>
                     </a>
-                </p>
+                </h3>
                 <p class="paper-meta">
-                    <span class="paper-date">(December 2025)</span>
-                    &ensp;<button class="abstract-toggle" onclick="toggleAbstract('abs_consumption',this)" aria-expanded="false">[Abstract]</button>
+                    <span class="coauthors">(with Xiaonan Ma)</span>
+                    &ensp;<time datetime="2026-12">(December 2026)</time>
                 </p>
-                <div id="abs_consumption" class="abstract">
-                    The permanent-income hypothesis predicts consumption is proportional to permanent income, yet empirical elasticities are far below one.
-                    I provide evidence that this under-response reflects consumption commitments—hard-to-adjust goods that lock households into past choices.
-                    Four facts support this mechanism: consumption elasticity (i) declines with age, (ii) depends negatively on past permanent income growth,
-                    (iii) exhibits path-dependent expenditure composition toward easy-to-adjust goods, and (iv) all path dependences disappear among households
-                    that recently adjusted commitments. I use a quantitative life-cycle model to show that commitments are necessary to generate the age decline
-                    and history dependence. However, commitments are not sufficient to explain the average under-response; bequest motives and late-in-life luxury
-                    consumption are also quantitatively important. The calibrated model matches both micro consumption responses and aggregate wealth inequality.
-                </div>
+                <details id="abs_sstones">
+                    <summary>Abstract</summary>
+                    <p class="abstract">
+                        This article studies the prevalence and drivers of earnings cuts upon job transitions (ECUTs) in the U.S.
+                        labor market. We argue that a significant fraction of ECUTs reflect strategic behavior: workers accept
+                        lower initial earnings to join stepping-stone employers — firms that provide workers with enhanced
+                        prospects for future transitions to higher-paying employers. Using linked administrative data, we show
+                        that workers accept larger earnings cuts to join firms with higher upgrading rates and subsequently
+                        experience greater earnings growth and upward mobility. Using a unique linked administrative-survey
+                        dataset, we identify workers’ reported motivations for transitions and find that 32% of transitions
+                        motivated solely by pecuniary reasons involve ECUTs. To formalize the stepping-stone mechanism, we
+                        develop a random search model in which employers differ in both the quantity and the quality of job-offer
+                        arrival rates. The quantitative results suggest that stepping-stone employers, particularly those with
+                        higher-quality offer arrival rates, serve as a critical pecuniary motivation for ECUTs. In the model, the
+                        stepping-stone motive is present in 41% of ECUTs.
+                    </p>
+                </details>
             </article>
 
             <article class="paper">
-                <p style="margin:0 0 2px">
-                    <a href="/files/Growing_up_with_an_Unemployed_Mother.pdf"
+                <h3>
+                    <a href="files/Uber_Social_Security.pdf"
                        class="paper-title" target="_blank" rel="noopener noreferrer">
-                        Growing up with an Unemployed Mother
+                        Social Security and High-Frequency Labor Supply: Evidence from Uber Drivers <span class="pdf-label">PDF</span>
                     </a>
+                </h3>
+                <p class="paper-meta">
+                    <span class="coauthors">(with Timothy K. M. Beatty and Joakim A. Weill)</span>
+                    &ensp;<time datetime="2026-12">(December 2026)</time>
+                    <span class="paper-status">·&nbsp;Revise and Resubmit at <span class="journal">The Economic Journal</span></span>
                 </p>
+                <details id="abs_uber">
+                    <summary>Abstract</summary>
+                    <p class="abstract">
+                        We estimate the impact of anticipated transfers on labor supply using confidential driver-level data from
+                        Uber. Leveraging the staggered timing of Social Security retirement benefits within each month, we find
+                        that the labor supply of older drivers declines by 2%, on average, during the week of benefit receipt.
+                        This response is persistent: drivers who respond most in one year reduce labor supply by more than 10% on
+                        payment days the next year, several times more than other drivers. We evaluate different models of driver
+                        daily labor supply and find that a model that combines a borrowing constraint, present bias, and a
+                        shopping-and-inventory technology rationalizes the data, whereas competing models do not.
+                    </p>
+                </details>
+            </article>
+
+            <article class="paper">
+                <h3>
+                    <a href="files/hours_life_cycle.pdf"
+                       class="paper-title" target="_blank" rel="noopener noreferrer">
+                        The Early Career and the Sources of Lifetime Inequality <span class="pdf-label">PDF</span>
+                    </a>
+                </h3>
+                <p class="paper-meta">
+                    <span class="coauthors">(with Xiaonan Ma)</span>
+                    &ensp;<time datetime="2026-07">(July 2026)</time>
+                    <span class="paper-status">·&nbsp;Submitted</span>
+                </p>
+                <details id="abs_hours">
+                    <summary>Abstract</summary>
+                    <p class="abstract">
+                        We study the first years after labor-market entry as a formative period for lifetime inequality.
+                        We estimate a life-cycle model with endogenous labor supply, human-capital accumulation, frictional
+                        labor markets, and endogenous savings using profiles anchored at labor-market entry. The model captures
+                        the rapid skill accumulation, employment transitions, and job mobility that characterize the early career.
+                        We show that beginning the analysis several years after entry reclassifies outcomes generated by
+                        early-career shocks, labor-supply choices, skill accumulation, and job mobility as initial heterogeneity.
+                        Initial conditions account for only 26 percent of lifetime earnings inequality when measured at entry,
+                        but their importance rises to 46 percent when measured five years later. We show that the rise in wage
+                        inequality during these years is driven primarily by sorting between human capital and match quality:
+                        workers with greater human capital increasingly obtain better matches. This sorting arises because
+                        human capital raises job-finding rates, lowers separation risk, and raises the quality of job offers.
+                    </p>
+                </details>
+            </article>
+
+            <article class="paper">
+                <h3>
+                    <a href="files/Growing_up_with_an_Unemployed_Mother.pdf"
+                       class="paper-title" target="_blank" rel="noopener noreferrer">
+                        Growing up with an Unemployed Mother <span class="pdf-label">PDF</span>
+                    </a>
+                </h3>
                 <p class="paper-meta">
                     <span class="coauthors">(with Nataliya Gimpelson)</span>
-                    &ensp;<span class="paper-date">(May 2026)</span>
-                    &ensp;<button class="abstract-toggle" onclick="toggleAbstract('abs_mother',this)" aria-expanded="false">[Abstract]</button>
+                    &ensp;<time datetime="2026-05">(May 2026)</time>
+                    <span class="paper-status">·&nbsp;Submitted</span>
                 </p>
-                <div id="abs_mother" class="abstract">
-                    We study the long-term consequences of maternal unemployment for children's labor-market outcomes. Using linked 
-                    mother-child data from the National Longitudinal Survey of Youth, we document that children exposed to longer 
-                    maternal unemployment spells have lower wages and employment probabilities as adults. We then unpack these 
-                    relationships and investigate mechanisms. First, we show that these negative exposure effects are concentrated 
-                    in adolescence. Second, we explore how mothers change their investment inputs. Third, we highlight how these 
-                    relations persist after conditioning on family permanent income, suggesting mechanisms beyond income loss. 
-                    Fourth, we use placebo tests and bunching diagnostics to address selection concerns. Overall, our results 
-                    provide new evidence on the anatomy of the intergenerational impacts of unemployment and suggest important 
-                    roles for non-income aspects of unemployment.
-                </div>
+                <details id="abs_mother">
+                    <summary>Abstract</summary>
+                    <p class="abstract">
+                        We study the long-term consequences of maternal unemployment for children's labor-market outcomes. Using linked
+                        mother-child data from the National Longitudinal Survey of Youth, we document that children exposed to longer
+                        maternal unemployment spells have lower wages and employment probabilities as adults. We then unpack these
+                        relationships and investigate mechanisms. First, we show that these negative exposure effects are concentrated
+                        in adolescence. Second, we explore how mothers change their investment inputs. Third, we highlight how these
+                        relations persist after conditioning on family permanent income, suggesting mechanisms beyond income loss.
+                        Fourth, we use placebo tests and bunching diagnostics to address selection concerns. Overall, our results
+                        provide new evidence on the anatomy of the intergenerational impacts of unemployment and suggest important
+                        roles for non-income aspects of unemployment.
+                    </p>
+                </details>
             </article>
 
             <article class="paper">
-                <p style="margin:0 0 2px">
-                    <a href="/files/hours_life_cycle.pdf"
+                <h3>
+                    <a href="files/permanent_income.pdf"
                        class="paper-title" target="_blank" rel="noopener noreferrer">
-                        The Early Career and the Sources of Lifetime Inequality
+                        Consumption's Response to Permanent Income: The Role of Consumption Commitments <span class="pdf-label">PDF</span>
                     </a>
-                </p>
+                </h3>
                 <p class="paper-meta">
-                    <span class="coauthors">(with Xiaonan Ma)</span>
-                    &ensp;<span class="paper-date">(July 2026)</span>
-                    &ensp;<button class="abstract-toggle" onclick="toggleAbstract('abs_hours',this)" aria-expanded="false">[Abstract]</button>
+                    <time datetime="2025-12">(December 2025)</time>
+                    <span class="paper-status">·&nbsp;New draft coming soon!</span>
                 </p>
-                <div id="abs_hours" class="abstract">
-                    We study the first years after labor-market entry as a formative period for lifetime inequality. 
-                    We estimate a life-cycle model with endogenous labor supply, human-capital accumulation, frictional 
-                    labor markets, and endogenous savings using profiles anchored at labor-market entry. The model captures 
-                    the rapid skill accumulation, employment transitions, and job mobility that characterize the early career.
-                    We show that beginning the analysis several years after entry reclassifies outcomes generated by 
-                    early-career shocks, labor-supply choices, skill accumulation, and job mobility as initial heterogeneity. 
-                    Initial conditions account for only 26 percent of lifetime earnings inequality when measured at entry, 
-                    but their importance rises to 46 percent when measured five years later. We show that the rise in wage 
-                    inequality during these years is driven primarily by sorting between human capital and match quality: 
-                    workers with greater human capital increasingly obtain better matches. This sorting arises because 
-                    human capital raises job-finding rates, lowers separation risk, and raises the quality of job offers.
-                </div>
+                <details id="abs_consumption">
+                    <summary>Abstract</summary>
+                    <p class="abstract">
+                        The permanent-income hypothesis predicts consumption is proportional to permanent income, yet empirical elasticities are far below one.
+                        I provide evidence that this under-response reflects consumption commitments—hard-to-adjust goods that lock households into past choices.
+                        Four facts support this mechanism: consumption elasticity (i) declines with age, (ii) depends negatively on past permanent income growth,
+                        (iii) exhibits path-dependent expenditure composition toward easy-to-adjust goods, and (iv) all path dependences disappear among households
+                        that recently adjusted commitments. I use a quantitative life-cycle model to show that commitments are necessary to generate the age decline
+                        and history dependence. However, commitments are not sufficient to explain the average under-response; bequest motives and late-in-life luxury
+                        consumption are also quantitatively important. The calibrated model matches both micro consumption responses and aggregate wealth inequality.
+                    </p>
+                </details>
             </article>
-
-            <article class="paper">
-                <p style="margin:0 0 2px">
-                    <strong class="paper-title-coming-soon">
-                        Earnings Cuts Upon Transitions and the Role of Stepping-Stone Employers
-                    </strong>
-                </p>
-            
-                <p class="paper-meta">
-                    <span class="coauthors">(with Xiaonan Ma)</span>
-                    &ensp;<span class="paper-date">(July 2026)</span>
-                    &ensp;<span class="coming-soon">[New draft coming soon]</span>
-                    &ensp;<button
-                        class="abstract-toggle"
-                        onclick="toggleAbstract('abs_sstones',this)"
-                        aria-expanded="false">[Abstract]</button>
-                </p>
-            
-                <div id="abs_sstones" class="abstract">
-                    This article studies the prevalence and drivers of earnings cuts upon job transitions (ECUTs) in the U.S. labor market.
-                    We argue that a significant fraction of ECUTs reflect strategic behavior: workers accept lower initial earnings to join
-                    stepping-stone employers -- firms whose departing workers systematically move to higher-paying employers. Using linked
-                    administrative data, we show that workers accept larger earnings cuts to join firms with higher upgrading rates and
-                    subsequently experience greater wage growth and upward mobility. Using a unique linked administrative-survey dataset,
-                    we identify workers' reported motivations for transitions, finding that 29% of transitions motivated solely by
-                    pecuniary reasons involve ECUTs and that these workers disproportionately target stepping-stone firms and achieve
-                    higher future earnings growth. To formalize this mechanism, we develop a random search model in which employers differ
-                    in both the quantity and quality of job-offer arrival rates. The quantitative results suggest that stepping-stone employers,
-                    particularly those with higher-quality offer arrival rates, provide an important pecuniary motivation for ECUTs.
-                </div>
-            </article>
-        </div>
-
-        <hr class="divider">
+        </section>
 
         <!-- Publications -->
         <div id="publications">
             <h2>Publications</h2>
 
             <article class="paper">
-                <p style="margin:0 0 2px">
-                    <a href="/files/Araujo%2C%20Costa%2C%20Lins%2C%20Santos%2C%20Valk%20-%20Inflation%20Targeting%20under%20Fiscal%20Fragility.pdf"
+                <h3>
+                    <a href="files/Araujo%2C%20Costa%2C%20Lins%2C%20Santos%2C%20Valk%20-%20Inflation%20Targeting%20under%20Fiscal%20Fragility.pdf"
                        class="paper-title" target="_blank" rel="noopener noreferrer">
-                        Inflation Targeting under Fiscal Fragility
+                        Inflation Targeting under Fiscal Fragility <span class="pdf-label">PDF</span>
                     </a>
-                </p>
+                </h3>
                 <p class="paper-meta">
                     <span class="coauthors">(with Aloísio Araujo, Victor Costa, Rafael Santos, and Serge de Valk)</span>
                 </p>
                 <p class="paper-meta">
                     <span class="journal">American Economic Journal: Macroeconomics</span>, April 2026.
-                    &ensp;<button class="abstract-toggle" onclick="toggleAbstract('abs_inflation',this)" aria-expanded="false">[Abstract]</button>
                 </p>
-                <div id="abs_inflation" class="abstract">
-                    We propose a model to study an inflation-targeting regime under a high government debt burden. We assume that an altruistic policymaker
-                    chooses debt issuance, inflation, and public expenditure, while private agents dislike inflation and finance the government. We show that
-                    equilibrium inflation depends on debt level: (1) on-target when debt is low; (2) above the target when debt is high; (3) either above or
-                    on-target in between, a zone that we named fiscal fragility. Equilibrium inflation also depends on the target level: a higher target may
-                    improve welfare by preventing fiscal fragility and reducing debt-rollover costs.
-                </div>
+                <details id="abs_inflation">
+                    <summary>Abstract</summary>
+                    <p class="abstract">
+                        We propose a model to study an inflation-targeting regime under a high government debt burden. We assume that an altruistic policymaker
+                        chooses debt issuance, inflation, and public expenditure, while private agents dislike inflation and finance the government. We show that
+                        equilibrium inflation depends on debt level: (1) on-target when debt is low; (2) above the target when debt is high; (3) either above or
+                        on-target in between, a zone that we named fiscal fragility. Equilibrium inflation also depends on the target level: a higher target may
+                        improve welfare by preventing fiscal fragility and reducing debt-rollover costs.
+                    </p>
+                </details>
             </article>
 
             <article class="paper">
-                <p style="margin:0 0 2px">
-                    <a href="/files/Bils%2C%20Kudlyak%2C%20Lins%20-%20The%20Quality-Adjusted%20Cyclical%20Price%20of%20Labor.pdf"
+                <h3>
+                    <a href="files/Bils%2C%20Kudlyak%2C%20Lins%20-%20The%20Quality-Adjusted%20Cyclical%20Price%20of%20Labor.pdf"
                        class="paper-title" target="_blank" rel="noopener noreferrer">
-                        The Quality-Adjusted Cyclical Price of Labor
+                        The Quality-Adjusted Cyclical Price of Labor <span class="pdf-label">PDF</span>
                     </a>
-                </p>
+                </h3>
                 <p class="paper-meta">
                     <span class="coauthors">(with Mark Bils and Marianna Kudlyak)</span>
                 </p>
                 <p class="paper-meta">
                     <span class="journal">Journal of Labor Economics</span>, October 2023.
-                    &ensp;<button class="abstract-toggle" onclick="toggleAbstract('abs_pricelabor',this)" aria-expanded="false">[Abstract]</button>
                 </p>
-                <div id="abs_pricelabor" class="abstract">
-                    We estimate cyclicality in labor's user cost allowing for cyclical fluctuations in the quality of worker-firm matches and wages that are
-                    smoothed within employment matches. To do so, we exploit a match's long-run wage to control for its quality. Using NLSY data for 1980 to 2019,
-                    we identify three channels by which recessions affect user cost: It lowers the new-hire wage; it lowers wages going forward in the match; but
-                    it also results in higher subsequent separations. All totaled, we find that labor's user cost is highly procyclical, increasing by more than 4%
-                    for a 1 pp decline in unemployment.
-                </div>
+                <details id="abs_pricelabor">
+                    <summary>Abstract</summary>
+                    <p class="abstract">
+                        We estimate cyclicality in labor's user cost allowing for cyclical fluctuations in the quality of worker-firm matches and wages that are
+                        smoothed within employment matches. To do so, we exploit a match's long-run wage to control for its quality. Using NLSY data for 1980 to 2019,
+                        we identify three channels by which recessions affect user cost: It lowers the new-hire wage; it lowers wages going forward in the match; but
+                        it also results in higher subsequent separations. All totaled, we find that labor's user cost is highly procyclical, increasing by more than 4%
+                        for a 1 pp decline in unemployment.
+                    </p>
+                </details>
             </article>
 
+        </div>
+
+        <!-- Book Chapters -->
+        <div id="bookchapters">
+            <h2>Book Chapters</h2>
+
             <article class="paper">
-                <p style="margin:0 0 2px">
-                    <a href="/files/Lins,%20Pinheiro%20-%20Current%20Constraints%20on%20Growth.pdf"
+                <h3>
+                    <a href="files/Lins,%20Pinheiro%20-%20Current%20Constraints%20on%20Growth.pdf"
                        class="paper-title" target="_blank" rel="noopener noreferrer">
-                        Current Constraints on Growth
+                        Current Constraints on Growth <span class="pdf-label">PDF</span>
                     </a>
-                </p>
+                </h3>
             
                 <p class="paper-meta">
                     <span class="coauthors">(with Armando Castelar Pinheiro)</span>
@@ -501,90 +271,48 @@
                     <span class="journal">Brazil: Boom, Bust, and the Road to Recovery</span>, IMF, March 2019.
                     &ensp;<a href="https://www.imf.org/en/Publications/Books/Issues/2019/03/11/Brazil-Boom-Bust-and-Road-to-Recovery-44927"
                        target="_blank" rel="noopener noreferrer">[Book]</a>
-                    &ensp;<button class="abstract-toggle"
-                        onclick="toggleAbstract('abs_growth',this)"
-                        aria-expanded="false">[Abstract]</button>
                 </p>
             
-                <div id="abs_growth" class="abstract">
-                    After ranking among the world’s top-performing economies for most of the twentieth century, 
-                    Brazil entered a prolonged period of low and volatile growth in the early 1980s that shows 
-                    no sign of ending. This dramatic slowdown reflects a large decline in labor-productivity 
-                    growth, symptomatic of the Brazilian economy’s inability to move enough workers into 
-                    higher-productivity jobs despite rising levels of schooling. This chapter discusses three
-                    possible explanations for this poor performance: the failure to complete market-oriented 
-                    reforms, the adoption of industrial policies focused on protecting inefficient incumbents, 
-                    and the expansion of policies favoring small, unproductive firms. It concludes by 
-                    highlighting six policy areas for restoring sustained growth.
-                </div>
+                <details id="abs_growth">
+                    <summary>Abstract</summary>
+                    <p class="abstract">
+                        After ranking among the world’s top-performing economies for most of the twentieth century,
+                        Brazil entered a prolonged period of low and volatile growth in the early 1980s that shows
+                        no sign of ending. This dramatic slowdown reflects a large decline in labor-productivity
+                        growth, symptomatic of the Brazilian economy’s inability to move enough workers into
+                        higher-productivity jobs despite rising levels of schooling. This chapter discusses three
+                        possible explanations for this poor performance: the failure to complete market-oriented
+                        reforms, the adoption of industrial policies focused on protecting inefficient incumbents,
+                        and the expansion of policies favoring small, unproductive firms. It concludes by
+                        highlighting six policy areas for restoring sustained growth.
+                    </p>
+                </details>
             </article>
         </div>
-
-
-        <hr class="divider">
 
         <!-- Work in Progress -->
         <div id="workinprogress">
             <h2>Work in Progress</h2>
 
             <article class="paper">
-                <p style="margin:0 0 2px">
-                    <strong class="wip-title">Firm Stochastic Discount Factors Over the Business Cycle</strong>
-                </p>
+                <h3>
+                    Firm Stochastic Discount Factors Over the Business Cycle
+                </h3>
                 <p class="paper-meta"><span class="coauthors">(with Lorenz Ekerdt and Kai-Jie Wu)</span></p>
             </article>
 
             <article class="paper">
-                <p style="margin:0 0 2px">
-                    <strong class="wip-title">Wedge-Accounting in Multi-Sector Models</strong>
-                </p>
+                <h3>
+                    Business-Cycle Accounting in Production Networks
+                </h3>
                 <p class="paper-meta"><span class="coauthors">(with Eugenio González Flores and Gian Paulo Soave)</span></p>
             </article>
         </div>
 
-
-        <hr class="divider">
-
-        <!-- Teaching -->
-        <div id="teaching">
-            <h2>Teaching</h2>
-
-            <p style="font-size:13.5px; font-weight:700; color:var(--text); margin:0 0 10px;">Clemson University</p>
-
-            <div class="course">
-                <p class="course-name">Intermediate Macroeconomics (ECON 3150, Undergraduate)</p>
-                <p class="course-desc">Fall/Spring 2024–25, 2025–26, 2026–27</p>
-            </div>
-
-            <div class="course">
-                <p class="course-name">Computational Methods in Economic Dynamics (ECON 9820, Graduate)</p>
-                <p class="course-desc">Fall 2025, Fall 2026</p>
-            </div>
-            
-            <div class="course">
-                <p class="course-name">Internship in Economics (ECON 3990, Undergraduate)</p>
-                <p class="course-desc">Summer 2025</p>
-            </div>
-
-            <p style="font-size:13.5px; font-weight:700; color:var(--text); margin:16px 0 10px;">University of Rochester</p>
-
-            <div class="course">
-                <p class="course-name">Macro Summer Course (Graduate)</p>
-                <p class="course-desc">Summer 2021, Summer 2022</p>
-            </div>
-        </div>
-
-    </section>
+        <address>Department of Economics, Clemson University, Clemson, SC 29634</address>
+    </main>
 
 </div>
 
-<script>
-    function toggleAbstract(id, btn) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        var visible = el.classList.toggle('is-visible');
-        btn.setAttribute('aria-expanded', visible ? 'true' : 'false');
-    }
-</script>
 </body>
 </html>
