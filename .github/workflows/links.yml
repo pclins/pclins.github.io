@@ -1,0 +1,22 @@
+name: Check website links
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 13 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check site files, sitemap and external links
+        run: python3 .github/check_links.py

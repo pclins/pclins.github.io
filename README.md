@@ -25,3 +25,9 @@ GitHub Pages publishes changes pushed to `main`. No local build is required. Aft
 ## Credits
 
 The original layout was adapted from [Plain Academic](https://github.com/mavroudisv/plain-academic).
+
+## Link checks
+
+Run `python3 .github/check_links.py` from the repository root. GitHub Actions also runs this check on pushes to main, pull requests, and Mondays at 13:17 UTC. You can start it manually under Actions → Check website links.
+
+The check covers homepage links and assets, weekly themes, sitemap entries, and the sitemap reference in robots.txt. External sites that require authentication, block the checker, or rate-limit requests (HTTP 401, 403, or 429) produce warnings for manual review.
