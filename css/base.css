@@ -79,13 +79,27 @@ header a { padding: .15rem 0; }
     font-size: .875rem;
 }
 .abstract {
+    max-width: 61ch;
+    overflow-wrap: anywhere;
     margin-top: .5rem;
     padding-left: 1rem;
     border-left: 2px solid var(--line);
     font-size: .9375rem;
     line-height: 1.65;
 }
-address { font-size: .875rem; font-style: normal; color: var(--muted); margin-top: 2rem; }
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: .875rem;
+}
+footer address { font-style: normal; color: var(--muted); }
+footer a { padding-block: .4rem; }
 @media (max-width: 36rem) {
     header a { padding-block: .4rem; }
     .paper summary, .paper-meta a { min-height: 2rem; padding-block: .35rem; }
