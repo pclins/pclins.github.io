@@ -9,9 +9,8 @@
     }
     header { background: transparent; color: var(--ink); padding: 0; }
     .identity {
-        grid-template-columns: clamp(5rem, 18vw, 10.5rem) minmax(0, 29rem);
+        grid-template-columns: var(--portrait-width) minmax(0, 1fr);
         align-items: start;
-        gap: 0 clamp(1rem, 3vw, 1.75rem);
     }
     .identity::before { content: none; }
     .portrait { grid-area: 1 / 1 / 4 / 2; mix-blend-mode: multiply; }

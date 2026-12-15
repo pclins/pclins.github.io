@@ -10,8 +10,8 @@
     header { padding: 0; color: var(--ink); background: transparent; }
     .identity {
         display: grid;
-        grid-template-columns: clamp(6.75rem, 23vw, 13rem) minmax(0, 1fr);
-        gap: .65rem clamp(1rem, 6vw, 4rem);
+        grid-template-columns: var(--portrait-width) minmax(0, 1fr);
+        row-gap: .65rem;
     }
     .identity::before { content: none; }
     .identity-text { display: contents; }
@@ -47,8 +47,14 @@
         background: #dc2429;
     }
     .bio, .links { grid-column: 1 / -1; }
-    .bio { margin: 0; max-width: 58ch; }
+    .bio { margin: 0; }
     header a { color: var(--blue); text-decoration: underline; text-underline-offset: .18em; }
     header :focus-visible { outline-color: var(--line); }
     h2 { font-family: Georgia, serif; }
+}
+@media screen and (min-width: 48rem) {
+    .portrait { grid-row: 1 / 5; }
+    header h1 { grid-area: 1 / 2; font-size: clamp(2rem, 5.5vw, 3.75rem); }
+    .position { grid-row: 2; text-align: left; }
+    .bio, .links { grid-column: 2; }
 }

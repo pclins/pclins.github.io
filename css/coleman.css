@@ -26,7 +26,6 @@
     header :focus-visible { outline-color: var(--blue); }
     .identity {
         isolation: isolate;
-        grid-template-columns: minmax(0, 1fr) clamp(5rem, 21vw, 12rem);
     }
     .identity::before {
         background: #f3a390;

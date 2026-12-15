@@ -11,7 +11,7 @@
     header { padding: 0; background: #38251c; }
     .identity {
         isolation: isolate;
-        grid-template-columns: minmax(7rem, 41%) minmax(0, 1fr);
+        grid-template-columns: var(--portrait-width) minmax(0, 1fr);
         gap: 0;
     }
     .portrait, .identity::before { grid-area: 1 / 1 / 4 / 2; }
@@ -24,7 +24,7 @@
         mix-blend-mode: multiply; filter: grayscale(1) contrast(1.12);
     }
     .identity-text, .bio, .links {
-        grid-column: 2; padding-inline: clamp(.85rem, 3vw, 2rem);
+        grid-column: 2; padding-inline: var(--column-gap);
     }
     .identity-text { padding-top: 1.25rem; text-align: right; }
     header h1 {

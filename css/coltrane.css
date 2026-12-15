@@ -12,8 +12,7 @@
     header { background: #0b1b1b; }
     .identity {
         isolation: isolate;
-        grid-template-columns: clamp(8rem, 22vw, 13rem) minmax(0, 1fr);
-        column-gap: clamp(1rem, 4vw, 2.2rem);
+        grid-template-columns: var(--portrait-width) minmax(0, 1fr);
     }
     .identity::before, .portrait { grid-area: 1 / 1 / 4 / 2; }
     .identity::before { background: #6cdaef; transform: none; }
