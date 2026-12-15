@@ -1,6 +1,6 @@
 :root {
     --page-width: 62.5rem;
-    --bio-width: 50ch;
+    --bio-width: 58ch;
     --abstract-width: 61ch;
     --portrait-width: clamp(6rem, 27vw, 17rem);
     --column-gap: clamp(1rem, 4.5vw, 2.75rem);
@@ -103,6 +103,7 @@ footer address { font-style: normal; color: var(--muted); }
 footer a { padding-block: .4rem; }
 /* Let the outer rows absorb spare portrait height around the text. */
 @media screen and (min-width: 48rem) {
+    .bio span { display: block; }
     .identity { grid-template-rows: 2fr auto 1fr; }
     .identity-text { align-self: end; }
 }

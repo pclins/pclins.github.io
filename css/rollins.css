@@ -47,6 +47,8 @@
     .links { grid-row: 4; padding-bottom: .8rem; }
 }
 @media screen and (min-width: 48rem) {
+    .position, .bio, .links { padding-inline: 1rem; }
+    .bio { letter-spacing: -.01em; }
     .identity { grid-template-rows: 1fr auto 1fr; }
     .position { align-self: end; }
 }
