@@ -7,7 +7,8 @@
 1. Put the PDF in `files/`. When replacing a draft, keep its filename so existing links continue to work.
 2. Edit the paper’s entry in `index.html`. Check the title, coauthors, date, publication status, abstract, and PDF link. Match the filename’s capitalization exactly.
 3. If the PDF URL changes, update `sitemap.xml`. Add a sitemap entry for each new paper.
-4. Open `index.html` in a browser, expand the abstract, and follow the PDF link.
+4. Keep the JSON-LD in the head of `index.html` in sync with the paper’s title, author order, PDF URL, and publication details.
+5. Open `index.html` in a browser, expand the abstract, and follow the PDF link.
 
 ## Design
 
